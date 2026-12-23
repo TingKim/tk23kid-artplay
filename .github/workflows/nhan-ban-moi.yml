@@ -1,0 +1,49 @@
+name: Nhan ban moi va dua len trang
+# Tải các phần của goi.zip vào thư mục nhap/ là đủ: mở gói, kiểm từng tệp, ghi vào kho, cập nhật trang cho app tải.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['nhap/**', 'docs/**']
+concurrency: { group: trang, cancel-in-progress: false }
+jobs:
+  trang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write, pages: write, id-token: write, actions: write }
+    environment: { name: github-pages, url: '${{ steps.dua.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mo goi
+        run: |
+          shopt -s nullglob; p=(nhap/goi.zip.*)
+          if [ ${#p[@]} -gt 0 ]; then
+            cat "${p[@]}" > "$RUNNER_TEMP/goi.zip" && unzip -tq "$RUNNER_TEMP/goi.zip"
+            rm -rf docs android cong-cu nhap && unzip -qo "$RUNNER_TEMP/goi.zip"
+          fi
+      - name: Kiem tung tep
+        run: |
+          python3 - <<'PY'
+          import hashlib, os
+          d = open('docs/ban.txt', encoding='utf8').read().splitlines()
+          assert d[0] == 'TK-ARTPLAY 1'
+          for l in d[3:]:
+              h, n, p = l.split(' ', 2); b = open('docs/' + p, 'rb').read()
+              assert len(b) == int(n) and hashlib.sha256(b).hexdigest() == h, p
+          print(d[1], len(d) - 3, 'tep dung')
+          PY
+      - name: Ghi vao kho
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name TK23KID && git config user.email tk23kid@gmail.com
+          git add -A
+          if ! git diff --cached --quiet; then
+            doi=$(git diff --cached --name-only -- android | head -1)
+            git commit -qm "Ban moi: $(sed -n 2p docs/ban.txt)" && git push
+            if [ -n "$doi" ]; then gh workflow run dung-app.yml; fi
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: docs }
+      - id: dua
+        uses: actions/deploy-pages@v4
