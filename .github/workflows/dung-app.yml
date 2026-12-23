@@ -3,14 +3,14 @@ on:
   workflow_dispatch:
   push:
     paths: ['android/**']
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   dung:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.13' }
@@ -40,3 +40,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: thu-may-ao, path: thu }
+      - name: De ket qua o nhanh ket-qua
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/kq" && cp ra/*.aab ra/app-release-unsigned.apk ra/*.txt "$RUNNER_TEMP/kq/" ; cp -r thu "$RUNNER_TEMP/kq/" || true ; rm -f "$RUNNER_TEMP/kq/thu/nhat-ky-day-du.txt"
+          cd "$RUNNER_TEMP/kq" && git init -q -b ket-qua && git config user.name TK23KID && git config user.email tk23kid@gmail.com && git add -A && git commit -qm "Ket qua dung app ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ket-qua
