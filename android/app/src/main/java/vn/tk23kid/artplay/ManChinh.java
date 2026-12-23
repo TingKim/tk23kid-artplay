@@ -103,7 +103,7 @@ public final class ManChinh extends Activity {
     }
 
     private void lui() { web.evaluateJavascript("window.tkLui ? window.tkLui() : 0", k -> { if ("1".equals(k)) return; if (!trangChinh(web.getUrl())) web.loadUrl(NHA); else moveTaskToBack(true); }); }
-    @Override public void onBackPressed() { lui(); }
+    @SuppressLint("GestureBackNavigation") @SuppressWarnings("deprecation") @Override public void onBackPressed() { lui(); }
 
     @SuppressWarnings("deprecation") private void kinMan() {
         if (Build.VERSION.SDK_INT >= 30) { getWindow().setDecorFitsSystemWindows(false); WindowInsetsController c = getWindow().getInsetsController(); if (c != null) { c.hide(WindowInsets.Type.systemBars()); c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE); } }
