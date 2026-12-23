@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bạn nhỏ đi tìm màu</title>
+<style>
+:root{--giay:#fffaf0;--muc:#232845;--hong:#c23f78;--xanh:#1d6f68;--vien:#23284526}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#17206b;color:var(--muc);font:600 15px/1.35 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#san{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;outline:none}
+.khay{position:fixed;left:0;right:0;z-index:6;display:flex;gap:8px;padding:0 12px;pointer-events:none}.khay>*{pointer-events:auto}
+#tren{top:max(10px,env(safe-area-inset-top));align-items:stretch}
+#duoi{bottom:max(12px,env(safe-area-inset-bottom));justify-content:flex-end;flex-wrap:wrap;padding-left:36%}
+button,select,.the{font:inherit;color:inherit;border:0;background:var(--giay);min-height:48px;border-radius:10px;box-shadow:0 2px 0 var(--vien),0 6px 16px #10153a33}
+button{padding:0 15px;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(2px)}button[aria-pressed=true]{background:var(--xanh);color:#fff}
+#lam{background:var(--hong);color:#fff;font-size:17px;padding:0 22px;min-height:56px}#lam[hidden]{display:none}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--hong);outline-offset:2px}
+.the{display:flex;flex-direction:column;justify-content:center;padding:5px 6px 5px 12px;min-width:0}.the span{font-size:12px;opacity:.75;font-weight:500}.the select{box-shadow:none;background:none;min-height:28px;padding:0;width:100%;text-overflow:ellipsis;cursor:pointer}
+#so{margin-left:auto;padding:4px 14px;text-align:center;line-height:1.15}#so b{display:block;font-size:19px;font-variant-numeric:tabular-nums}#so span{font-size:12px;font-weight:500;opacity:.8}
+#noi{position:fixed;left:12px;right:12px;margin:auto;top:calc(max(10px,env(safe-area-inset-top)) + 64px);z-index:5;width:fit-content;max-width:min(460px,calc(100vw - 24px));text-align:center;font-weight:500;font-size:16px;background:var(--giay);padding:10px 16px;border-radius:10px;pointer-events:none;transition:opacity .35s;opacity:0;box-shadow:0 6px 16px #10153a33}
+#cam{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:6;background:var(--giay);border-radius:10px;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:8px;min-height:48px;box-shadow:0 6px 16px #10153a33;pointer-events:none}#cam[hidden]{display:none}#cam canvas{width:36px;height:36px}
+dialog{border:0;border-radius:14px;padding:0;background:var(--giay);color:var(--muc);width:min(560px,calc(100vw - 24px));max-height:min(86vh,720px);overflow:auto;box-shadow:0 20px 60px #0008}dialog::backdrop{background:#10153a99}
+dialog header{position:sticky;top:0;background:var(--giay);display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 18px;gap:12px}dialog h2{margin:0;font-size:22px;line-height:1.15}
+#ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 16px 18px}#ds div{text-align:center;font-size:14px;line-height:1.25}#ds figure{margin:0 0 6px;height:104px;border-radius:10px;background:#dfeee6;display:grid;place-items:center;overflow:hidden}#ds img{max-width:88%;max-height:92px}#ds .chua img{filter:grayscale(1) brightness(1.5) contrast(.55);opacity:.55}#ds small{display:block;font-weight:500;opacity:.75;font-size:13px}
+@media(max-width:620px){#tren .the{flex:1 1 0}#so{margin:0}#duoi{padding-left:30%}#noi{font-size:15px}#ds{gap:8px;padding:4px 10px 14px}#ds figure{height:84px}#ds img{max-height:74px}#cam{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 120px)}}
+@media(prefers-reduced-motion:reduce){#noi{transition:none}}
+.ng{display:block;padding:0 16px 16px;font-size:12px;font-weight:500;opacity:.7;text-align:center}
+</style>
+</head>
+<body>
+<div id="san"><canvas id="c" tabindex="0" aria-label="Sa bàn 3D. Phím mũi tên để đi, Shift để chạy, phím cách để nhảy, Enter để khám phá."></canvas></div>
+<div class="khay" id="tren">
+  <label class="the"><span>Cách chơi</span><select id="che"><option value="em">Em chơi</option><option value="tu">Tự chơi</option></select></label>
+  <label class="the"><span>Góc nhìn</span><select id="gn"></select></label>
+  <button id="so" aria-label="Mở sổ khám phá"><b>0/9</b><span>Sổ khám phá</span></button>
+</div>
+<div id="noi" role="status"></div>
+<div id="cam" hidden><canvas width="96" height="96"></canvas><span></span></div>
+<div class="khay" id="duoi"><button id="tieng" aria-pressed="true">Âm thanh</button><button id="chay" aria-pressed="false">Chạy</button><button id="nhay">Nhảy</button><button id="lam" hidden>Khám phá</button></div>
+<dialog id="soTay" aria-labelledby="tieude"><header><h2 id="tieude">Sổ khám phá</h2><button id="dong">Đóng</button></header><div id="ds"></div><small class="ng">Giọng đọc: Piper TTS, bộ giọng VAIS1000 (CC BY 4.0), đã chỉnh cao độ.</small></dialog>
+<script type="application/json" id="tk-assets">{"be":"anh/be.webp","be-sau":"anh/be-sau.webp","khop":"anh/khop.json","ga":"anh/ga.webp","hoa":"anh/hoa.webp","nha-hong":"anh/nha-hong.webp","nha-trang":"anh/nha-trang.webp","cay-lon":"anh/cay-lon.webp","cay-ngoc":"anh/cay-ngoc.webp","cay-phai":"anh/cay-phai.webp","may":"anh/may.webp","phong":"anh/phong.webp","vung":"anh/vung.png","dat":"anh/dat.webp","ban":"anh/ban.webp","da-logo":"anh/da-logo.webp"}</script>
+<script src="../three.min.js"></script>
+<script src="../tk-animator.js"></script>
+<script src="../tk-tieng.js"></script>
+<script src="loi.js"></script>
+<script src="be-roi.js"></script>
+<script src="kham-pha.js"></script>
+</body>
+</html>

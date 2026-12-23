@@ -1,0 +1,9 @@
+<resources>
+    <style name="ArtPlay" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/nen</item>
+        <item name="android:colorPrimary">@color/nen</item>
+        <item name="android:statusBarColor">@color/nen</item>
+        <item name="android:navigationBarColor">@color/nen</item>
+        <item name="android:windowSplashScreenBackground">@color/nen</item>
+    </style>
+</resources>

@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'vn.tk23kid.artplay'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'vn.tk23kid.artplay'
+        minSdk 24
+        targetSdk 36
+        versionCode 1          // mỗi lần nộp bản mới lên CH Play phải tăng 1
+        versionName '1.0'
+    }
+    buildFeatures { buildConfig = true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    // trò chơi đóng sẵn trong app để chơi được khi không có mạng
+    sourceSets.main.assets.srcDirs = ["$buildDir/tro"]
+    androidResources { noCompress 'webp', 'mp3', 'woff2' }
+    buildTypes { release { minifyEnabled false } }
+    lint { abortOnError false }
+}
+tasks.register('chepTro', Sync) { from("$rootDir/../docs") { exclude '.nojekyll' }; into("$buildDir/tro/web") }
+tasks.named('preBuild') { dependsOn 'chepTro' }
