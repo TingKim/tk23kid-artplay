@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Phiêu lưu Xứ Giấy</title>
+<meta name="author" content="© 2026 TK23KID – TingKim">
+<style>
+:root{--giay:#fffaf0;--muc:#232845;--do:#d8452f;--la:#1c7350;--vien:#23284526}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#cfe2f0;color:var(--muc);font:600 15px/1.35 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[hidden]{display:none!important}
+#san{position:fixed;inset:0;touch-action:none}#c{display:block;width:100%;height:100%;outline:none}
+.khay{position:fixed;left:0;right:0;z-index:6;display:flex;gap:8px;padding:0 12px;pointer-events:none}.khay>*{pointer-events:auto}
+#tren{top:max(10px,env(safe-area-inset-top));align-items:stretch}#duoi{bottom:max(14px,env(safe-area-inset-bottom));justify-content:flex-end;align-items:flex-end}
+button,select,.the{font:inherit;color:inherit;border:0;background:var(--giay);min-height:48px;border-radius:10px;box-shadow:0 2px 0 var(--vien),0 6px 16px #1d2a4a2e}
+button{padding:0 15px;cursor:pointer;touch-action:manipulation}button:active,button.an{transform:translateY(3px)}button[aria-pressed=true]{background:var(--la);color:#fff}button:disabled{opacity:.75;cursor:default}
+.chinh{background:var(--do);color:#fff;font-size:19px;padding:0 26px;min-height:60px}#lam{min-width:128px;min-height:72px;font-size:21px;border-radius:16px;touch-action:none}#lam.sang{background:#f0a400;color:#2b1c00;transform:scale(1.07)}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--do);outline-offset:2px}
+.the{display:flex;flex-direction:column;justify-content:center;padding:5px 6px 5px 12px;min-width:0}.the span{font-size:12px;opacity:.75;font-weight:500}.the select{box-shadow:none;background:none;min-height:28px;padding:0;width:100%;text-overflow:ellipsis;cursor:pointer}
+#doi{padding:0;width:52px;overflow:hidden;background:#fff0c9;flex:none}#doi img{display:block;width:100%;height:52px;object-fit:cover;object-position:50% 0}#so{margin-left:auto;flex-direction:row;align-items:center;gap:7px;padding:4px 14px}#so img{width:27px;height:27px}#so b{font-size:19px;font-variant-numeric:tabular-nums}#so.nay{animation:nay .4s}@keyframes nay{40%{transform:scale(1.16)}}
+#diem{position:fixed;left:50%;transform:translateX(-50%);top:calc(max(10px,env(safe-area-inset-top)) + 60px);z-index:5;background:var(--muc);color:#fff;border-radius:12px;padding:8px 18px;font-size:17px;white-space:nowrap;text-align:center}#diem b{font-size:25px;font-variant-numeric:tabular-nums;color:#ffd663}#diem small{display:block;font-size:12px;font-weight:500;opacity:.8}
+#noi{position:fixed;left:12px;right:12px;margin:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px);z-index:5;width:fit-content;max-width:min(520px,calc(100vw - 24px));text-align:center;font-size:17px;background:var(--giay);padding:10px 18px;border-radius:12px;pointer-events:none;transition:opacity .3s;opacity:0;box-shadow:0 6px 16px #1d2a4a2e}
+#luc{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 96px);z-index:6;width:min(420px,calc(100vw - 40px));height:34px;background:#fff;border:4px solid var(--muc);border-radius:10px}#luc i{position:absolute;top:0;bottom:0;background:#49b56b}#luc b{position:absolute;top:-11px;bottom:-11px;width:7px;margin-left:-4px;background:var(--do);border-radius:4px}#luc:not([hidden])~#noi{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 146px)}
+.tam{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:14px;background:#1d2a4a59;overflow:auto}.tam>div{background:var(--giay);border-radius:20px;padding:20px 24px 22px;width:min(640px,100%);text-align:center;box-shadow:0 18px 50px #0006}.tam h1{margin:0 0 6px;font-size:clamp(31px,7.4vw,46px);line-height:1.1;font-weight:800;color:var(--do);letter-spacing:-.01em}.tam h2{margin:0 0 6px;font-size:25px;line-height:1.2;color:var(--do)}.tam p{margin:0 auto 14px;max-width:34em;font-size:17px;line-height:1.45;font-weight:500}
+#luat{background:none;pointer-events:none;place-items:end center;padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 14px)}#luat>div{pointer-events:auto;width:min(480px,100%);padding:16px 20px 18px}#luat p{margin-bottom:12px}
+#chon{border:0;padding:0;margin:0 0 14px;min-width:0}#chon legend{padding:0;margin:0 auto 8px;font-size:16px}#chon legend b{color:var(--do)}#chonds{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}#chon label{cursor:pointer;border-radius:12px;padding:4px 2px 5px;background:#e6f0f8;border:3px solid #0000;font-size:12.5px;line-height:1.15;position:relative}#chon img{height:86px;max-width:100%;object-fit:contain;display:block;margin:0 auto 3px}#chon input{position:absolute;opacity:0}#chon label:has(:checked){border-color:var(--do);background:#fff0c9}#chon label:has(:focus-visible){outline:3px solid var(--muc);outline-offset:1px}.tam .nhac{display:none;font-size:14px;margin-bottom:12px}#bia.doi .nhac{display:block}#bia.doi h1,#bia.doi h1+p,#bia.doi #xemtu{display:none}
+.hang{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.hang button{min-height:60px}.quyen{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;font-size:13px}.quyen img{width:32px;height:32px}.ng{display:block;margin-top:8px;font-size:12px;font-weight:500;opacity:.7}
+#ve{background:none;place-items:center end;padding:70px 5vw 14px}#ve>div{width:min(390px,100%);padding:14px 16px 16px}#ve h2{font-size:20px}#giay{width:min(100%,46vh,340px);aspect-ratio:1;border-radius:50%;border:5px solid var(--muc);touch-action:none;cursor:crosshair;display:block;margin:0 auto 10px}#mau{display:flex;justify-content:center;gap:10px;margin-bottom:10px}#mau button{width:48px;height:48px;padding:0;border-radius:50%;background:var(--m);border:4px solid #fff;box-shadow:0 0 0 2px var(--vien)}#mau button[aria-pressed=true]{box-shadow:0 0 0 4px var(--muc)}#ve .hang button{min-height:50px}body.tu #ve .hang,body.tu #mau{display:none}
+#chop{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}#chop.nhay{animation:chop .7s}@keyframes chop{8%{opacity:.95}}
+#ket{background:#1d2a4a33;place-items:end center}#ket h1{font-size:clamp(27px,6vw,38px)}
+@media(max-width:620px){#tren .the{flex:1 1 0;padding:4px 6px 4px 11px}#tren label.the>span{display:none}#tren .the{min-height:46px}#so{flex:0 0 auto!important;margin:0;padding:4px 10px!important}#diem{top:calc(max(10px,env(safe-area-inset-top)) + 56px);font-size:16px}#noi{font-size:16px}.tam>div{padding:16px 14px 18px}#chonds{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#chon img{height:74px}#bia p{font-size:16px;margin-bottom:10px}#tren{gap:6px;padding:0 10px}#doi{width:46px;min-height:46px}#doi img{height:46px}#ve{place-items:end center;padding:14px 12px calc(max(12px,env(safe-area-inset-bottom)))}#giay{width:min(62vw,38vh)}}
+@media(min-width:621px) and (max-height:520px){.tam{place-items:start center}#bia h1{font-size:28px}#bia h1+p{display:none}#chon img{height:52px}#chon label{font-size:11.5px;padding:2px 1px 3px}#bia .hang button{min-height:50px}#bia>div{padding:8px 18px}#chon{margin-bottom:8px}#bia .quyen{margin-top:6px}#luat{place-items:end center}#noi{bottom:20px;right:320px}#giay{width:44vh}#ve{padding-top:8px}#ve h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#noi{transition:none}#so.nay,#chop.nhay{animation:none}}
+</style>
+</head>
+<body>
+<div id="san"><canvas id="c" tabindex="0" aria-label="Xứ giấy 3D. Phím mũi tên để đi, phím cách để nhảy, đánh cầu hoặc nghe tiếp."></canvas></div>
+<div class="khay" id="tren">
+  <label class="the"><span>Cách chơi</span><select id="che"><option value="em">Em chơi</option><option value="tu">Tự chơi</option></select></label>
+  <label class="the"><span>Đi tới</span><select id="di"></select></label>
+  <button id="doi" aria-label="Đổi bạn khác"><img src="anh/t-bui.webp" alt=""></button>
+  <div class="the" id="so" aria-label="Sao giấy đã nhặt"><img src="anh/sao.webp" alt="Sao"><b>0/30</b></div>
+</div>
+<div id="diem" role="status" hidden></div>
+<div id="luc" hidden><i></i><b></b></div>
+<div id="noi" role="status"></div>
+<div class="khay" id="duoi"><button id="tieng" aria-pressed="true">Âm thanh</button><button id="lam" class="chinh" hidden>Nhảy</button></div>
+<div class="tam" id="luat" hidden><div><h2></h2><p></p><button id="vao" class="chinh">Vào sân</button></div></div>
+<div class="tam" id="ve" hidden><div><h2></h2><canvas id="giay" width="480" height="480" aria-label="Tờ giấy vẽ gương mặt"></canvas><div id="mau"><button data-c="#26222a" style="--m:#26222a" aria-pressed="true" aria-label="Màu đen"></button><button data-c="#d8352c" style="--m:#d8352c" aria-pressed="false" aria-label="Màu đỏ"></button><button data-c="#2f7fc4" style="--m:#2f7fc4" aria-pressed="false" aria-label="Màu xanh"></button><button data-c="#8a5a2b" style="--m:#8a5a2b" aria-pressed="false" aria-label="Màu nâu"></button></div><div class="hang"><button id="xoa">Xoá</button><button id="goiy">Gợi ý</button><button id="vexong" class="chinh">Vẽ xong</button></div></div></div>
+<div id="chop"></div>
+<div class="tam" id="ket" hidden><div><h1>Đủ mặt cả xứ giấy!</h1><p class="kq"></p><div class="hang"><button id="xem">Ngắm các bạn</button><button id="khac">Chọn bạn khác</button><button id="lai" class="chinh">Đi lại từ đầu</button></div><div class="quyen"><img src="anh/logo.webp" alt="">© 2026 TK23KID – TingKim</div><small class="ng">Giọng đọc: Piper TTS, bộ giọng VAIS1000 (CC BY 4.0), đã chỉnh cao độ.</small></div></div>
+<div class="tam" id="bia"><div><h1>Phiêu lưu Xứ Giấy</h1><p>Bảy mô hình của các bạn học sinh nối thành một xứ sở. Đi rủ mọi người tới hội thao, vượt chướng ngại vật và thi tài ở từng sân.</p>
+  <fieldset id="chon"><legend>Em đi cùng bạn nào? <b></b></legend><div id="chonds"></div></fieldset>
+  <p class="nhac">Đổi bạn khác thì vùng đang chơi bắt đầu lại, sao đã nhặt vẫn còn.</p>
+  <div class="hang"><button id="xemtu" disabled>Tự chơi</button><button id="batdau" class="chinh" disabled>Đang mở xứ giấy</button></div><div class="quyen"><img src="anh/logo.webp" alt="">© 2026 TK23KID – TingKim</div></div></div>
+<script src="../three.min.js"></script>
+<script src="../tk-animator.js"></script>
+<script src="../tk-tieng.js"></script>
+<script src="loi.js"></script>
+<script src="giay-ban.js"></script>
+<script src="xu-giay.js"></script>
+</body>
+</html>

@@ -33,9 +33,11 @@ h1 .ap{font-size:clamp(76px,17vw,186px);-webkit-text-stroke:clamp(14px,2.4vw,26p
 @keyframes nhun{50%{transform:scale(1.025,.965) rotate(-1.4deg)}}@keyframes nhay{0%,55%,100%{transform:none}28%{transform:translateY(-26%) rotate(4deg)}}@keyframes lan{from{left:39%;transform:rotate(0)}to{left:54%;transform:rotate(300deg)}}
 /* bốn trò: chia lại chỗ đứng cho đủ mặt */
 #dien{width:min(1280px,97vw);height:39%}#b1{width:32%}#b4{left:33%;width:20%}#b3{left:54%;width:22%}#b2{left:76%;width:24%}#b4 .ban{left:0;height:93%;animation:nhun 1.6s -.5s ease-in-out infinite}
+/* năm trò */
+#b1{width:28%}#b4{left:28.5%;width:18%}#b5{left:47%;width:15%}#b3{left:61.5%;width:18%}#b2{left:81%;width:19%}#b5 .bui{left:0;height:94%;animation:nhun 1.55s -1.1s ease-in-out infinite}#dien{height:36%}
 #dien button:hover img:not(.bong):not(.ga){animation-duration:.6s}
-@media(max-width:1200px) and (min-width:701px){#dien{height:min(39%,29vw)}}
-@media(max-width:700px){#dau{height:clamp(520px,84vh,700px);height:clamp(520px,84svh,700px);background-size:auto 74%;background-position:46% 0}#dau::after{height:62%;background-size:420px auto}#dien{height:56%;bottom:3.5%}#dien #b1{left:1%;width:58%;height:45%}#dien #b4{left:59%;width:40%;height:43%}#dien #b2{left:55%;width:45%;height:44%;bottom:53%}#dien #b3{left:4%;width:46%;height:46%;bottom:53%}#dien #b1 .nam{height:100%;left:0}#dien #b1 .nu{height:96%;right:0}#dien #b2 .be{height:100%;left:4%}#dien #b2 .ga{height:30%;right:0}#dien #b1 .bong{height:22%}h1 .ap{font-size:clamp(76px,25vw,120px)}}
+@media(max-width:1200px) and (min-width:701px){#dien{height:min(36%,25vw)}}
+@media(max-width:700px){#dau{height:clamp(520px,84vh,700px);height:clamp(520px,84svh,700px);background-size:auto 74%;background-position:46% 0}#dau::after{height:62%;background-size:420px auto}#dien{height:56%;bottom:3.5%}#dien #b1{left:1%;width:58%;height:45%}#dien #b4{left:59%;width:40%;height:43%}#dien #b2{left:55%;width:45%;height:44%;bottom:53%}#dien #b3{left:4%;width:46%;height:46%;bottom:53%}#dien #b1 .nam{height:100%;left:0}#dien #b1 .nu{height:96%;right:0}#dien #b2 .be{height:100%;left:4%}#dien #b2 .ga{height:30%;right:0}#dien #b1 .bong{height:22%}#dien #b5{left:37%;width:27%;height:44%;bottom:53%}#dien #b3{left:0;width:37%}#dien #b2{left:65%;width:35%}#dien #b2 .be{left:0}#dien #b5 .bui{left:6%}h1 .ap{font-size:clamp(76px,25vw,120px)}}
 </style>
 <header id="dau">
   <div id="ten"><h1><span class="th">TK23KID</span><span class="ap">ArtPlay</span></h1><p>Tranh em vẽ, trò em chơi</p></div>
@@ -43,6 +45,7 @@ h1 .ap{font-size:clamp(76px,17vw,186px);-webkit-text-stroke:clamp(14px,2.4vw,26p
     <button id="b1" data-choi="da-banh" aria-label="Chơi Hai bạn đá banh"><img class="nam" src="bia/nam.webp" alt=""><img class="nu" src="bia/nu.webp" alt=""><img class="bong" src="bia/bong.webp" alt=""></button>
     <button id="b2" data-choi="tim-mau" aria-label="Chơi Bạn nhỏ đi tìm màu"><img class="be" src="bia/be.webp" alt=""><img class="ga" src="bia/ga.webp" alt=""></button>
     <button id="b4" data-choi="hai-tiem" aria-label="Chơi Phố hai tiệm"><img class="ban" src="bia/ban-di-cho.webp" alt=""></button>
+    <button id="b5" data-choi="xu-giay" aria-label="Chơi Phiêu lưu Xứ Giấy"><img class="bui" src="bia/bui-nau.webp" alt=""></button>
     <button id="b3" data-choi="don-pho" aria-label="Chơi Phố nhỏ sạch đẹp"><img class="co" src="bia/coquet.webp" alt=""></button>
   </div>
 </header>
@@ -54,6 +57,7 @@ h2{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 24px;font-weight
 .tro{background:var(--giay);color:var(--muc);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .tro .anh{display:block;border:0;padding:0;background:#0003;cursor:pointer;aspect-ratio:16/10;overflow:hidden}.tro .anh img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.tro .anh:hover img{transform:scale(1.04)}
 .tro .chu{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}.tro h3{margin:0;font-size:30px;line-height:1.1;font-weight:800}.tro p{margin:0}.tro .day{color:#4a5070;font-size:16px;margin-bottom:auto}
+.tro .moi{align-self:flex-start;background:var(--hoang);color:var(--muc);font-weight:600;font-size:15px;line-height:1.3;padding:4px 12px;border-radius:8px}@media(min-width:940px){.tro.rong{grid-column:1/-1;flex-direction:row}.tro.rong .anh{flex:0 0 60%;aspect-ratio:16/9}.tro.rong .chu{padding:30px 32px;justify-content:center;gap:12px}.tro.rong h3{font-size:42px}.tro.rong .day{margin-bottom:0}}
 .nut{align-self:flex-start;margin-top:8px;border:0;background:var(--do);color:#fff;font-weight:800;font-size:21px;line-height:1;min-height:54px;padding:4px 28px 0;border-radius:14px;cursor:pointer;box-shadow:0 5px 0 #9c2a19;touch-action:manipulation}.nut:active{transform:translateY(4px);box-shadow:0 1px 0 #9c2a19}
 #cho{margin:26px 0 0;border:3px dashed #ffffff59;border-radius:20px;padding:22px 24px;display:flex;gap:18px;align-items:center;font-size:18px}#cho img{height:62px;width:auto;flex:none}#cho strong{font-family:"Baloo 2",sans-serif;font-size:23px;display:block;line-height:1.2}
 footer{max-width:1240px;margin:0 auto;padding:8px 18px max(34px,env(safe-area-inset-bottom));font-size:15px;color:#d5ebe2}footer b{color:#fff}footer a{display:inline-block;color:#fff;padding:12px 18px 12px 0}
@@ -79,14 +83,17 @@ footer{max-width:1240px;margin:0 auto;padding:8px 18px max(34px,env(safe-area-in
 <script>
 {
   // Thêm trò mới: chép thư mục trò vào cạnh trang này, đặt ảnh bìa vào bia/, rồi thêm một dòng ở đây.
+  // moi: true là trò mới nhất, thẻ lớn nằm trên cùng.
   const TRO = [
+    { ma: 'sach-noi', moi: true, ten: 'Cuốn sách nổi', ke: 'Đi một mạch qua phòng vẽ, lớp học, sân bóng và sân cỏ vàng. Rủ bạn chơi chung, vượt chồng sách, chụp cảnh rồi ghép thành bức tranh.', day: 'Ô Đi tới mở thẳng từng cảnh, ô Góc nhìn có sáu kiểu. Chọn Tự chơi thì cả trò dài khoảng 3 phút rưỡi.' },
+    { ma: 'xu-giay', moi: true, ten: 'Phiêu lưu Xứ Giấy', ke: 'Bảy mô hình giấy nối thành một xứ sở. Chọn một trong 15 bạn, đi rủ cả nhóm tới hội thao, nhảy qua mây và thi tài ở từng sân.', day: 'Ô Đi tới mở thẳng từng sân. Chọn Tự chơi thì cả trò dài khoảng 6–8 phút.' },
     { ma: 'da-banh', ten: 'Hai bạn đá banh', ke: 'Hai bạn trong tấm thiệp nổi chạy, chuyền, sút và tâng bóng trước sân trường.', day: 'Bật Quay chậm để cả lớp quan sát dáng người khi vận động.' },
     { ma: 'don-pho', ten: 'Phố nhỏ sạch đẹp', ke: 'Cô quét rác và bạn nhỏ dọn từng quãng phố. Phố sạch tới đâu, nhà cửa vui lên tới đó.', day: 'Chủ đề Vẻ đẹp trong cuộc sống, lớp 4. Mở Sổ vẻ đẹp để cả lớp cùng kể.' },
     { ma: 'tim-mau', ten: 'Bạn nhỏ đi tìm màu', ke: 'Bức tranh mất hết màu. Gõ cửa, rung cây, gọi núi rồi cưỡi mây để trả màu lại.', day: 'Chọn Tự chơi để trình chiếu, cho lớp đoán màu sắp hiện ra.' },
     { ma: 'hai-tiem', ten: 'Phố hai tiệm', ke: 'Cầm phiếu đi chợ, ghé tiệm trái cây và tiệm bánh, rồi nhìn màu tường, màu mái để giao đúng nhà.', day: 'Chọn Tự chơi, cho cả lớp đoán ngôi nhà nhận hàng và nói vì sao.' },
   ];
   const $ = (s) => document.querySelector(s), man = $('#man'), khung = $('#khung'); let nutCu = null;
-  $('#ke').innerHTML = TRO.map((t) => `<article class="tro" id="the-${t.ma}"><button class="anh" data-choi="${t.ma}" tabindex="-1" aria-hidden="true"><img src="bia/${t.ma}.webp" alt=""></button><div class="chu"><h3>${t.ten}</h3><p>${t.ke}</p><p class="day">Cho thầy cô: ${t.day}</p><button class="nut" data-choi="${t.ma}" aria-label="Chơi ${t.ten}">Chơi ngay</button></div></article>`).join('');
+  $('#ke').innerHTML = TRO.map((t) => `<article class="tro${t.moi ? ' rong' : ''}" id="the-${t.ma}"><button class="anh" data-choi="${t.ma}" tabindex="-1" aria-hidden="true"><img src="bia/${t.ma}.webp" alt=""></button><div class="chu">${t.moi ? '<span class="moi">Trò mới</span>' : ''}<h3>${t.ten}</h3><p>${t.ke}</p><p class="day">Cho thầy cô: ${t.day}</p><button class="nut" data-choi="${t.ma}" aria-label="Chơi ${t.ten}">Chơi ngay</button></div></article>`).join('');
   const mo = (t) => {
     if (man.dataset.ma === t.ma) return; man.dataset.ma = t.ma; $('#tenTro').textContent = t.ten; khung.innerHTML = '<p>Đang mở sân chơi…</p>';
     const f = document.createElement('iframe'); f.title = t.ten; f.allow = 'autoplay; fullscreen'; f.src = t.ma + '/index.html'; f.onload = () => { khung.querySelector('p')?.remove(); f.focus(); try { f.contentDocument.querySelector('#c').focus(); } catch (_) { /* trò tự nhận phím khi chạm vào */ } }; khung.append(f); man.hidden = false; document.body.style.overflow = 'hidden'; $('#ve').focus();
