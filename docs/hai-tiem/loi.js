@@ -1,5 +1,5 @@
 /* loi.js – mọi câu nói trong trò. Câu nào có trong giong/giong.json thì phát giọng, không có thì chỉ hiện chữ.
-   Sửa câu ở đây xong cần tạo lại giọng cho câu đó. Giọng gốc: VAIS-1000 (CC BY 4.0), đã đổi cao độ cho từng nhân vật. */
+   Sửa câu ở đây xong cần tạo lại giọng cho câu đó. Giọng: MiniMax Audio, giọng Mèo của TK23KID, đã đổi cao độ cho từng nhân vật. */
 (function (goc) {
   'use strict';
   const HANG = { cam: ['quả', 'cam', 'cam2'], dua: ['quả', 'dưa hấu', 'dua3'], dau: ['quả', 'dâu', 'dau3'], mi: ['ổ', 'bánh mì', 'mi2'], vong: ['cái', 'bánh vòng', 'vong2'], quy: ['cái', 'bánh quy', 'quy1'], 'kem-xanh': ['cái', 'bánh kem xanh dương', 'kem-xanh1'], 'kem-tim': ['cái', 'bánh kem tím', 'kem-tim1'], 'kem-la': ['cái', 'bánh kem xanh lá', 'kem-la1'], 'kem-do': ['cái', 'bánh kem đỏ', 'kem-do1'] };
