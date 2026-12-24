@@ -1,6 +1,6 @@
 /* loi.js – mọi câu chữ, câu nói và phiếu của trò "Hai bạn trên đường làng".
    Câu nào có trong giong/giong.json thì phát giọng, không có thì chỉ hiện chữ. Sửa câu xong cần tạo lại giọng cho câu đó.
-   Giọng gốc: VAIS-1000 (CC BY 4.0), đã đổi cao độ cho từng nhân vật. */
+   Giọng: MiniMax Audio, giọng Mèo của TK23KID, đã đổi cao độ cho từng nhân vật. */
 (function (goc) {
   'use strict';
   /* Phiếu: ca, trai là đáp số duy nhất · chu: hiện trên phiếu · doc: đọc thành tiếng · doan: sơ đồ gợi ý (số phần, phần dư) · thu: phép thử lại */
