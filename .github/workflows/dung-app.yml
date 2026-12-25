@@ -24,6 +24,7 @@ jobs:
           A=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1); "$A" dump badging app/build/outputs/apk/release/*.apk | tee "$GITHUB_WORKSPACE/ra/thong-tin.txt"
       - name: Dung ban thu (gia lam ban cu thieu mot tro)
         run: |
+          (cd android && gradle --no-daemon :app:assembleDebug) && cp android/app/build/outputs/apk/debug/app-debug.apk ra/app-day-du.apk
           python3 cong-cu/ban-cu.py && (cd android && gradle --no-daemon :app:assembleDebug)
           cp android/app/build/outputs/apk/debug/*.apk ra/ && git checkout -q docs
       - name: Bat tang toc may ao
