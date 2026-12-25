@@ -33,7 +33,7 @@ window.GiayRoi = function (THREE, TK) {
       const T = J.than, gan = (k) => { const r = quay(J[k][0] - T[0], J[k][1] - T[1], -lean); return [T[0] + r[0], T[1] + dy + r[1]]; }; this.dat('than', T[0], T[1] + dy, -lean); const co = gan('dau'), dau = -lean * 0.45 + 0.03 * sin(t * 2.1 + 0.6) + 0.05 * c2 * 0.4 + (E && E.name === 'gat' ? 0.16 * sin(E.t * 14) * vui : 0) + (E && E.name !== 'gat' ? 0.12 * vui : 0) + (V.dau || 0); this.dat('dau', co[0], co[1], dau);
       if (this.M.toc) { const r = quay(J.toc[0] - J.dau[0], J.toc[1] - J.dau[1], dau); this.dat('toc', co[0] + r[0], co[1] + r[1], dau + this.toc.step(clamp(-m.speed * 0.13 * tien - m.fwdAccel * 0.02, -0.9, 0.5), dt) + 0.05 * sin(t * 1.9) + 0.25 * bob); }
       this.tay(gan('vai'), lean, dt, t, m);
-      this.card.rotation.set(-max(0, el - 0.12) * 0.35, cy + this.turn, 0, 'YXZ'); this.root.position.copy(m.pos); this.shadow.position.y = 0.025; const sf = clamp(1 - hop / H, 0.5, 1); this.shadow.scale.setScalar(sf); this.shadow.material.opacity = 0.34 * sf;
+      this.card.rotation.set(-(max(0, el - 0.12) * 0.35 + max(0, el - 0.6) * 0.8) * cos(this.turn), cy + this.turn, 0, 'YXZ'); this.root.position.copy(m.pos); this.shadow.position.y = 0.025; const sf = clamp(1 - hop / H, 0.5, 1); this.shadow.scale.setScalar(sf); this.shadow.material.opacity = 0.34 * sf;
     }
     tay() {}
     /** Điểm trên tấm bìa → toạ độ thế giới (dùng để đặt rác lên ky). */

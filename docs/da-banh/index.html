@@ -18,7 +18,7 @@ button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid
 .the{display:flex;flex-direction:column;justify-content:center;padding:5px 6px 5px 12px;min-width:0}.the span{font-size:12px;opacity:.75;font-weight:500}.the select{box-shadow:none;background:none;min-height:28px;padding:0;width:100%;text-overflow:ellipsis;cursor:pointer}
 #dem{margin-left:auto;padding:5px 14px;align-items:center;font-variant-numeric:tabular-nums}#dem b{font-size:20px;line-height:1.1}
 #noi{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);z-index:5;width:max-content;max-width:calc(100vw - 24px);text-align:center;font-weight:500;font-size:14px;background:var(--giay);padding:8px 14px;border-radius:10px;pointer-events:none;transition:opacity .4s;opacity:0}
-@media(max-width:620px){#tren .the{flex:1 1 0}#dem{flex:0 0 auto!important;margin:0}#noi{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 118px)}button{padding:0 13px}}
+@media(max-width:620px){#tren .the{flex:1 1 0}#tren label.the:nth-child(2){flex:1.5 1 0}#tren label.the{padding:5px 3px 5px 9px}#tren label.the select{font-size:14px}#dem{flex:0 0 auto!important;margin:0}#noi{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 118px)}button{padding:0 13px}}
 @media(prefers-reduced-motion:reduce){#noi{transition:none}}
 </style>
 </head>
@@ -36,6 +36,7 @@ button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid
 <script type="application/json" id="tk-assets">{"nam":"anh/nam.webp","nu":"anh/nu.webp","bong":"anh/bong.webp","phong":"anh/phong.webp","san":"anh/san.webp","ni":"anh/ni.webp","hop1":"anh/hop-tren.webp","hop2":"anh/hop-logo.webp","khop":"anh/khop.json"}</script>
 <script src="../three.min.js"></script>
 <script src="../tk-animator.js"></script>
+<script src="../goc-nhin.js"></script>
 <script src="../tk-tieng.js"></script>
 <script src="loi.js"></script>
 <script src="cat-roi.js"></script>

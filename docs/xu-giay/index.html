@@ -28,16 +28,17 @@ button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid
 #ve{background:none;place-items:center end;padding:70px 5vw 14px}#ve>div{width:min(390px,100%);padding:14px 16px 16px}#ve h2{font-size:20px}#giay{width:min(100%,46vh,340px);aspect-ratio:1;border-radius:50%;border:5px solid var(--muc);touch-action:none;cursor:crosshair;display:block;margin:0 auto 10px}#mau{display:flex;justify-content:center;gap:10px;margin-bottom:10px}#mau button{width:48px;height:48px;padding:0;border-radius:50%;background:var(--m);border:4px solid #fff;box-shadow:0 0 0 2px var(--vien)}#mau button[aria-pressed=true]{box-shadow:0 0 0 4px var(--muc)}#ve .hang button{min-height:50px}body.tu #ve .hang,body.tu #mau{display:none}
 #chop{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}#chop.nhay{animation:chop .7s}@keyframes chop{8%{opacity:.95}}
 #ket{background:#1d2a4a33;place-items:end center}#ket h1{font-size:clamp(27px,6vw,38px)}
-@media(max-width:620px){#tren .the{flex:1 1 0;padding:4px 6px 4px 11px}#tren label.the>span{display:none}#tren .the{min-height:46px}#so{flex:0 0 auto!important;margin:0;padding:4px 10px!important}#diem{top:calc(max(10px,env(safe-area-inset-top)) + 56px);font-size:16px}#noi{font-size:16px}.tam>div{padding:16px 14px 18px}#chonds{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#chon img{height:74px}#bia p{font-size:16px;margin-bottom:10px}#tren{gap:6px;padding:0 10px}#doi{width:46px;min-height:46px}#doi img{height:46px}#ve{place-items:end center;padding:14px 12px calc(max(12px,env(safe-area-inset-bottom)))}#giay{width:min(62vw,38vh)}}
+@media(max-width:620px){#tren{flex-wrap:wrap}#toi{order:9;flex:0 0 200px!important;min-height:46px!important}#doi{order:10}#tren .the{flex:1 1 74px;padding:4px 6px 4px 11px}#tren label.the:nth-child(2){flex:1.4 1 104px}#tren label.the select{font-size:14px}#tren label.the>span{display:none}#tren .the{min-height:46px}#so{flex:0 0 auto!important;margin:0;padding:4px 10px!important}#diem{top:calc(max(10px,env(safe-area-inset-top)) + 106px);font-size:16px}#noi{font-size:16px}.tam>div{padding:16px 14px 18px}#chonds{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#chon img{height:74px}#bia p{font-size:16px;margin-bottom:10px}#tren{gap:6px;padding:0 10px}#doi{width:46px;min-height:46px}#doi img{height:46px}#ve{place-items:end center;padding:14px 12px calc(max(12px,env(safe-area-inset-bottom)))}#giay{width:min(62vw,38vh)}}
 @media(min-width:621px) and (max-height:520px){.tam{place-items:start center}#bia h1{font-size:28px}#bia h1+p{display:none}#chon img{height:52px}#chon label{font-size:11.5px;padding:2px 1px 3px}#bia .hang button{min-height:50px}#bia>div{padding:8px 18px}#chon{margin-bottom:8px}#bia .quyen{margin-top:6px}#luat{place-items:end center}#noi{bottom:20px;right:320px}#giay{width:44vh}#ve{padding-top:8px}#ve h2{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#noi{transition:none}#so.nay,#chop.nhay{animation:none}}
 </style>
 </head>
 <body>
-<div id="san"><canvas id="c" tabindex="0" aria-label="Xứ giấy 3D. Phím mũi tên để đi, phím cách để nhảy, đánh cầu hoặc nghe tiếp."></canvas></div>
+<div id="san"><canvas id="c" tabindex="0" aria-label="Xứ giấy 3D. Phím mũi tên để đi, phím cách để nhảy, đánh cầu hoặc nghe tiếp, phím C đổi góc nhìn. Kéo để xoay, lăn chuột để lại gần."></canvas></div>
 <div class="khay" id="tren">
   <label class="the"><span>Cách chơi</span><select id="che"><option value="em">Em chơi</option><option value="tu">Tự chơi</option></select></label>
-  <label class="the"><span>Đi tới</span><select id="di"></select></label>
+  <label class="the"><span>Góc nhìn</span><select id="goc"></select></label>
+  <label class="the" id="toi"><span>Đi tới</span><select id="di"></select></label>
   <button id="doi" aria-label="Đổi bạn khác"><img src="anh/t-bui.webp" alt=""></button>
   <div class="the" id="so" aria-label="Sao giấy đã nhặt"><img src="anh/sao.webp" alt="Sao"><b>0/30</b></div>
 </div>

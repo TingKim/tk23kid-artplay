@@ -22,7 +22,7 @@ button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid
 dialog{border:0;border-radius:14px;padding:0;background:var(--giay);color:var(--muc);width:min(560px,calc(100vw - 24px));max-height:min(86vh,720px);overflow:auto;box-shadow:0 20px 60px #0008}dialog::backdrop{background:#10153a99}
 dialog header{position:sticky;top:0;background:var(--giay);display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 18px;gap:12px}dialog h2{margin:0;font-size:22px;line-height:1.15}
 #ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:6px 16px 18px}#ds div{text-align:center;font-size:14px;line-height:1.25}#ds figure{margin:0 0 6px;height:104px;border-radius:10px;background:#dfeee6;display:grid;place-items:center;overflow:hidden}#ds img{max-width:88%;max-height:92px}#ds .chua img{filter:grayscale(1) brightness(1.5) contrast(.55);opacity:.55}#ds small{display:block;font-weight:500;opacity:.75;font-size:13px}
-@media(max-width:620px){#tren .the{flex:1 1 0}#so{margin:0}#duoi{padding-left:30%}#noi{font-size:15px}#ds{gap:8px;padding:4px 10px 14px}#ds figure{height:84px}#ds img{max-height:74px}#cam{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 120px)}}
+@media(max-width:620px){#tren .the{flex:1 1 0}#tren label.the:nth-child(2){flex:1.5 1 0}#tren label.the{padding:5px 3px 5px 9px}#tren label.the select{font-size:14px}#so{margin:0}#duoi{padding-left:30%}#noi{font-size:15px}#ds{gap:8px;padding:4px 10px 14px}#ds figure{height:84px}#ds img{max-height:74px}#cam{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 120px)}}
 @media(prefers-reduced-motion:reduce){#noi{transition:none}}
 .ng{display:block;padding:0 16px 16px;font-size:12px;font-weight:500;opacity:.7;text-align:center}
 </style>
@@ -41,6 +41,7 @@ dialog header{position:sticky;top:0;background:var(--giay);display:flex;align-it
 <script type="application/json" id="tk-assets">{"be":"anh/be.webp","be-sau":"anh/be-sau.webp","khop":"anh/khop.json","ga":"anh/ga.webp","hoa":"anh/hoa.webp","nha-hong":"anh/nha-hong.webp","nha-trang":"anh/nha-trang.webp","cay-lon":"anh/cay-lon.webp","cay-ngoc":"anh/cay-ngoc.webp","cay-phai":"anh/cay-phai.webp","may":"anh/may.webp","phong":"anh/phong.webp","vung":"anh/vung.png","dat":"anh/dat.webp","ban":"anh/ban.webp","da-logo":"anh/da-logo.webp"}</script>
 <script src="../three.min.js"></script>
 <script src="../tk-animator.js"></script>
+<script src="../goc-nhin.js"></script>
 <script src="../tk-tieng.js"></script>
 <script src="loi.js"></script>
 <script src="be-roi.js"></script>
