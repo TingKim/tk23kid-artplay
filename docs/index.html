@@ -71,7 +71,7 @@ footer{max-width:1240px;margin:0 auto;padding:8px 18px max(34px,env(safe-area-in
   <div id="ke"></div>
   <div id="cho"><img src="bia/ga.webp" alt=""><p><strong>Trò tiếp theo đang chờ</strong>Mỗi bức tranh hay sa bàn mới của lớp có thể thành một trò mới ở đây.</p></div>
 </main>
-<footer><b>© 2026 TK23KID – TingKim.</b> Nhân vật và khung cảnh do học sinh vẽ, tên các em được giữ kín.<br>Giọng nhân vật: MiniMax Audio, đã chỉnh cao độ.<br><a href="rieng-tu.html">Quyền riêng tư</a><a href="giay-phep.html">Giấy phép</a></footer>
+<footer><b>© 2026 TK23KID – TingKim.</b> Nhân vật và khung cảnh do học sinh vẽ, tên các em được giữ kín.<br>Giọng nhân vật: ElevenLabs ở trò Rùa Cầu Vồng gọi nắng; các trò khác là MiniMax Audio, đã chỉnh cao độ.<br><a href="rieng-tu.html">Quyền riêng tư</a><a href="giay-phep.html">Giấy phép</a></footer>
 <button id="banMoi" hidden>Có trò chơi mới, chạm để mở</button>
 
 <style>
@@ -86,9 +86,10 @@ footer{max-width:1240px;margin:0 auto;padding:8px 18px max(34px,env(safe-area-in
 <script>
 {
   // Thêm trò mới: chép thư mục trò vào cạnh trang này, đặt ảnh bìa vào bia/, rồi thêm một dòng ở đây.
-  // moi: true là trò mới nhất, thẻ lớn nằm trên cùng.
+  // moi: true là trò mới nhất, thẻ lớn nằm trên cùng. rong: true là thẻ lớn cho hàng khỏi lẻ.
   const TRO = [
-    { ma: 'duong-lang', moi: true, ten: 'Hai bạn trên đường làng', ke: 'Bạn áo xanh vớt cá, bạn áo cam nhặt trái cây. Đổi chỗ, nhảy qua dưa khổng lồ, cúi dưới đàn chim, nhún mây, chui cửa thần kì rồi mang về đúng số món trong phiếu.', day: 'Từ thiệp nổi của học sinh lớp 5. Phiếu ôn tổng, hiệu, tỉ số; chọn Tự chơi để cả lớp cùng tính, khoảng 3–4 phút.' },
+    { ma: 'goi-nang', moi: true, ten: 'Rùa Cầu Vồng gọi nắng', ke: 'Lặn biển nhặt 12 tia nắng, đố vui cùng Cá Sấu, Cá Cam, Cá Mập, Cá Voi. Thả cần câu hoặc mặc áo lặn cứu Cá Nhí, lái máy bay dẹp mây rồi tự xếp thành bức tranh.', day: 'Từ tranh sáp màu của học sinh. Ôn nét vẽ, màu nóng, hình tam giác, hoa văn lặp lại và bố cục gần xa. Chọn Tự chơi thì cả trò dài khoảng 3–4 phút.' },
+    { ma: 'duong-lang', rong: true, ten: 'Hai bạn trên đường làng', ke: 'Bạn áo xanh vớt cá, bạn áo cam nhặt trái cây. Đổi chỗ, nhảy qua dưa khổng lồ, cúi dưới đàn chim, nhún mây, chui cửa thần kì rồi mang về đúng số món trong phiếu.', day: 'Từ thiệp nổi của học sinh lớp 5. Phiếu ôn tổng, hiệu, tỉ số; chọn Tự chơi để cả lớp cùng tính, khoảng 3–4 phút.' },
     { ma: 'sach-noi', ten: 'Cuốn sách nổi', ke: 'Đi một mạch qua phòng vẽ, lớp học, sân bóng và sân cỏ vàng. Rủ bạn chơi chung, vượt chồng sách, chụp cảnh rồi ghép thành bức tranh.', day: 'Ô Đi tới mở thẳng từng cảnh, ô Góc nhìn có sáu kiểu. Chọn Tự chơi thì cả trò dài khoảng 3 phút rưỡi.' },
     { ma: 'xu-giay', ten: 'Phiêu lưu Xứ Giấy', ke: 'Bảy mô hình giấy nối thành một xứ sở. Chọn một trong 15 bạn, đi rủ cả nhóm tới hội thao, nhảy qua mây và thi tài ở từng sân.', day: 'Ô Đi tới mở thẳng từng sân. Chọn Tự chơi thì cả trò dài khoảng 6–8 phút.' },
     { ma: 'da-banh', ten: 'Hai bạn đá banh', ke: 'Hai bạn trong tấm thiệp nổi chạy, chuyền, sút và tâng bóng trước sân trường.', day: 'Bật Quay chậm để cả lớp quan sát dáng người khi vận động.' },
@@ -97,7 +98,7 @@ footer{max-width:1240px;margin:0 auto;padding:8px 18px max(34px,env(safe-area-in
     { ma: 'hai-tiem', ten: 'Phố hai tiệm', ke: 'Cầm phiếu đi chợ, ghé tiệm trái cây và tiệm bánh, rồi nhìn màu tường, màu mái để giao đúng nhà.', day: 'Chọn Tự chơi, cho cả lớp đoán ngôi nhà nhận hàng và nói vì sao.' },
   ];
   const $ = (s) => document.querySelector(s), man = $('#man'), khung = $('#khung'); let nutCu = null;
-  $('#ke').innerHTML = TRO.map((t) => `<article class="tro${t.moi ? ' rong' : ''}" id="the-${t.ma}"><button class="anh" data-choi="${t.ma}" tabindex="-1" aria-hidden="true"><img src="bia/${t.ma}.webp" alt=""></button><div class="chu">${t.moi ? '<span class="moi">Trò mới</span>' : ''}<h3>${t.ten}</h3><p>${t.ke}</p><p class="day">Cho thầy cô: ${t.day}</p><button class="nut" data-choi="${t.ma}" aria-label="Chơi ${t.ten}">Chơi ngay</button></div></article>`).join('');
+  $('#ke').innerHTML = TRO.map((t) => `<article class="tro${t.moi || t.rong ? ' rong' : ''}" id="the-${t.ma}"><button class="anh" data-choi="${t.ma}" tabindex="-1" aria-hidden="true"><img src="bia/${t.ma}.webp" alt=""></button><div class="chu">${t.moi ? '<span class="moi">Trò mới</span>' : ''}<h3>${t.ten}</h3><p>${t.ke}</p><p class="day">Cho thầy cô: ${t.day}</p><button class="nut" data-choi="${t.ma}" aria-label="Chơi ${t.ten}">Chơi ngay</button></div></article>`).join('');
   const mo = (t) => {
     if (man.dataset.ma === t.ma) return; man.dataset.ma = t.ma; $('#tenTro').textContent = t.ten; khung.innerHTML = '<p>Đang mở sân chơi…</p>';
     const f = document.createElement('iframe'); f.title = t.ten; f.allow = 'autoplay; fullscreen'; f.src = t.ma + '/index.html'; f.onload = () => { khung.querySelector('p')?.remove(); f.focus(); try { f.contentDocument.querySelector('#c').focus(); } catch (_) { /* trò tự nhận phím khi chạm vào */ } }; khung.append(f); man.hidden = false; document.body.style.overflow = 'hidden'; $('#ve').focus();
